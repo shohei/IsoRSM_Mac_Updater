@@ -1,0 +1,11 @@
+--- a/instscr/getcompiler
++++ b/instscr/getcompiler
+@@ -38,7 +38,7 @@
+ 		else
+ 			COMPILER=$COMPILER
+ 		fi
+-	elif [ "$compiler" = 'pgi' -o "$compiler" = 'intel' ] ; then
++	elif [ "$compiler" = 'pgi' -o "$compiler" = 'intel' -o "$compiler" = 'gfort' ] ; then
+ 		COMPILER=$compiler
+ 	else
+ 		COMPILER=$COMPILER

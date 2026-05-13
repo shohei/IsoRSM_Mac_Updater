@@ -1,0 +1,46 @@
+--- a/rsm/src/rmtn/Makefile.in	2026-05-13 08:21:15
++++ b/rsm/src/rmtn/Makefile.in	2026-05-13 08:21:06
+@@ -3,7 +3,7 @@
+ 
+ SRCS = ${OBJS:o=F}
+ 
+-SRCF = ${OBJS:o=f}
++SRCF = ${OBJS:o=for}
+ 
+ MACHINE = @MACHINE@
+ SHELL = @SHELL@
+@@ -39,25 +39,25 @@
+ 
+ ${OBJS} : ${SRCSP}
+ 
+-.SUFFIXES : .o .f .F
++.SUFFIXES : .o .for .F
+ 
+-.F.f :
++.F.for :
+ 	sed '/<paramodel.h>/{G;s/$$/#undef MP/;}' $*.F | sed '/<define.h>/{G;s/$$/#undef MP/;}' >TEMP.F
+ 	${CPP} -P ${INCLUDE_DIR} TEMP.F >$*.i
+-	sed '/^ *$$/d' $*.i >$*.f ; rm $*.i TEMP.F
++	sed '/^ *$$/d' $*.i >$*.for ; rm $*.i TEMP.F
+ 
+ .F.o :
+ 	sed '/<paramodel.h>/{G;s/$$/#undef MP/;}' $*.F | sed '/<define.h>/{G;s/$$/#undef MP/;}' >TEMP.F
+ 	${CPP} -P ${INCLUDE_DIR} TEMP.F >$*.i
+-	sed '/^ *$$/d' $*.i >$*.f ; rm $*.i TEMP.F
+-	${F77} ${FORT_FLAGS} -c $*.f
++	sed '/^ *$$/d' $*.i >$*.for ; rm $*.i TEMP.F
++	${F77} ${FORT_FLAGS} -c $*.for
+ 
+-.f.o :
+-	${F77} ${FORT_FLAGS} -c $*.f
++.for.o :
++	${F77} ${FORT_FLAGS} -c $*.for
+ 
+ clean :
+-	- ${RM} -f *.f *.o *.x core ${INSTALL_DIR}/.rmtn
++	- ${RM} -f *.for *.o *.x core ${INSTALL_DIR}/.rmtn
+ 
+ dist_clean :
+-	- ${RM} -f *.f *.o *.x core Makefile ${INSTALL_DIR}/.rmtn
++	- ${RM} -f *.for *.o *.x core Makefile ${INSTALL_DIR}/.rmtn
+ 	- ${RM} -rf rii_files

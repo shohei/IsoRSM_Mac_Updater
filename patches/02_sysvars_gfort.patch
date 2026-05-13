@@ -1,0 +1,159 @@
+--- a/def/sysvars.defs	2026-05-13 08:20:24
++++ b/def/sysvars.defs	2026-05-13 08:20:24
+@@ -64,6 +64,7 @@
+ RM=rm
+ CD=cd
+ CC=cc
++COMPILER:gfort:CC="clang"
+ NHM_CC=gcc
+ MAKE=make
+ MKDIR=mkdir
+@@ -88,6 +89,7 @@
+ CPP='gcc -E'
+ MACHINE@INSTITUTION:ibmsp@ncar:CPP=/usr/ccs/lib/cpp
+ MACHINE-COMPILER:linux-intel:CPP='gcc -E'
++MACHINE-COMPILER:linux-gfort:CPP='gfortran -E -cpp -P'
+ MACHINE:ibmsp:CPP=/usr/lib/cpp
+ MACHINE:cray|dec:t3e:t90:CPP='cpp -C'
+ MACHINE:es|nec:CPP=/usr/lib/cpp
+@@ -131,14 +133,16 @@
+ MACHINE:sgi|sun|hp:MODELSUP_F77=f77
+ MACHINE:mac:MODELSUP_F77=xlf90
+ MACHINE-COMPILER:linux-pgi:MODELSUP_F77=pgf90
+-MACHINE-COMPILER:linux-intel:MODELSUP_F77=mpif90
++MACHINE-COMPILER:linux-intel:MODELSUP_F77=ifort
++MACHINE-COMPILER:linux-gfort:MODELSUP_F77=gfortran
+ MACHINE:es:MODELSUP_F77=esf90
+ MACHINE@INSTITUTION:ibmsp@ncar:MODELSUP_F77=xlf90_r
+ #
+ # 7.  MODEL fortran compiler for serial code
+ #
+ MODEL_SINGLE_F77=f90
+-COMPILER:intel:MODEL_SINGLE_F77=mpif90
++COMPILER:intel:MODEL_SINGLE_F77=ifort
++COMPILER:gfort:MODEL_SINGLE_F77=gfortran
+ COMPILER:pgi:MODEL_SINGLE_F77=pgf90
+ MACHINE:tacc:MODEL_SINGLE_F77=pgf90
+ MACHINE:c90|cray|dec|hp|origin:F77|t3e|t90:MODEL_SINGLE_F77=f90
+@@ -163,7 +167,8 @@
+ MACHINE:mac:MODEL_MPI_F77=xlf90
+ MACHINE:macpro:MODEL_MPI_F77=mpif77
+ MACHINE:sx6:MODEL_MPI_F77=sxmpif90
+-COMPILER:intel:MODEL_MPI_F77=mpif90
++COMPILER:intel:MODEL_MPI_F77=ifort
++COMPILER:gfort:MODEL_MPI_F77=mpif90
+ NICKNAME:shui:MODEL_MPI_F77=ifort
+ NICKNAME:naam:MODEL_MPI_F77=ifort
+ MACHINE@INSTITUTION:ibmsp@ncar:MODEL_MPI_F77=mpxlf95_r
+@@ -188,6 +193,7 @@
+ MACHINE:ibmsp:W3LIB_DIR=w3lib_ibmspbv
+ MACHINE-COMPILER:linux-pgi:W3LIB_DIR=w3lib_linux
+ MACHINE-COMPILER:linux-intel:W3LIB_DIR=w3lib_intel
++MACHINE-COMPILER:linux-gfort:W3LIB_DIR=w3lib_gfort
+ MACHINE:mac:W3LIB_DIR=w3lib_mac
+ MACHINE:nec:W3LIB_DIR=w3lib_nec
+ MACHINE:origin:W3LIB_DIR=w3lib_origin
+@@ -207,6 +213,7 @@
+ MACHINE:ibmsp:UTIL_DIR=util_ibmspbv
+ MACHINE-COMPILER:linux-pgi:UTIL_DIR=util_linux
+ MACHINE-COMPILER:linux-intel:UTIL_DIR=util_intel
++MACHINE-COMPILER:linux-gfort:UTIL_DIR=util_gfort
+ MACHINE:mac:UTIL_DIR=util_mac
+ MACHINE:nec:UTIL_DIR=util_nec
+ MACHINE:origin:UTIL_DIR=util_origin
+@@ -244,6 +251,7 @@
+ NICKNAME-MARCH:compas-mpi:ROMS_F77=/opt/mpich/myrinet/pgi/bin/mpif90
+ NICKNAME-MPIVSN:compas-openmpi:ROMS_F77=/share/apps/openmpi-1.2.6/pgi/bin/mpif90
+ MACHINE-COMPILER:linux-intel:ROMS_F77=ifort
++MACHINE-COMPILER:linux-gfort:ROMS_F77=gfortran
+ MACHINE-COMPILER:linux-pgi:ROMS_F77=pgf90
+ #
+ #  11.  ROMS supplementary program compilers
+@@ -253,6 +261,7 @@
+ NICKNAME:atlas:ROMSSUP_F77=pgf90
+ NICKNAME:compas:ROMSSUP_F77=pgf90
+ MACHINE-COMPILER:linux-intel:ROMSSUP_F77=ifort
++MACHINE-COMPILER:linux-gfort:ROMSSUP_F77=gfortran
+ MACHINE-COMPILER:linux-pgi:ROMSSUP_F77=pgf90
+ #
+ #  12.  FORECAST SUPPLEMENTAL PROGRAMS FORT_FLAGS 
+@@ -264,6 +273,7 @@
+ MACHINE:dec:MODELSUP_FORT_FLAGS="-r8 -i8 -O4 -fpe2 -fast"
+ MACHINE:hp:MODELSUP_FORT_FLAGS="-R8 +O3"
+ COMPILER:intel:MODELSUP_FORT_FLAGS="-r8 -O2 -convert big_endian -shared-intel -mcmodel=medium"
++COMPILER:gfort:MODELSUP_FORT_FLAGS="-ffixed-form -ffixed-line-length-none -fdefault-real-8 -O2 -g -fconvert=big-endian -std=legacy -fallow-invalid-boz"
+ MACHINE:mac:MODELSUP_FORT_FLAGS="-O3 -Q -qfixed -qrealsize=8 -qsave -qstrict -qextname"
+ MACHINE:macpro:MODELSUP_FORT_FLAGS="-N113 -O -YEXT_NAMES=LCS -YEXT_SFX=_"
+ MACHINE:origin|sgi:MODELSUP_FORT_FLAGS="-O2 -r8"
+@@ -280,6 +290,7 @@
+ MODELSUP_LOAD_FLAGS=$MODELSUP_FORT_FLAGS
+ MACHINE-COMPILER:linux-pgi:MODELSUP_LOAD_FLAGS="-r8 -O2 -lpgmp -Mrecursive -Mdalign -DLINUX -byteswapio"
+ MACHINE-COMPILER:linux-intel:MODELSUP_LOAD_FLAGS="-r8 -O2 -convert big_endian"
++MACHINE-COMPILER:linux-gfort:MODELSUP_LOAD_FLAGS="-ffixed-form -ffixed-line-length-none -fdefault-real-8 -O2 -g -fconvert=big-endian  -std=legacy -fallow-invalid-boz"
+ MACHINE-LINUXVSN:linux-7.2:MODELSUP_LOAD_FLAGS="-r8 -O2 -lpgmp -lpthread -Mrecursive -Mdalign -DLINUX -byteswapio"
+ MACHINE:macpro:MODELSUP_LOAD_FLAGS="-N113 -O -YEXT_NAMES=LCS -YEXT_SFX=_ -lU77"
+ #
+@@ -353,6 +364,7 @@
+ MACHINE-COMPILER-NICKNAME:linux-pgi-atlas:MODEL_SINGLE_FORT_FLAGS="-r8 -O2 -Mrecursive -Mdalign -DLINUX -Msave -byteswapio -mcmodel=medium"
+ MACHINE-COMPILER-NICKNAME:linux-pgi-compas:MODEL_SINGLE_FORT_FLAGS="-r8 -O2 -Mrecursive -Mdalign -DLINUX -Msave -byteswapio"
+ COMPILER:intel:MODEL_SINGLE_FORT_FLAGS="-r8 -O2 -convert big_endian -shared-intel -mcmodel=medium"
++COMPILER:gfort:MODEL_SINGLE_FORT_FLAGS="-ffixed-form -ffixed-line-length-none -fdefault-real-8 -O2 -g -fconvert=big-endian -std=legacy -fallow-invalid-boz"
+ MACHINE-MARCH:ibmsp-single:MODEL_SINGLE_FORT_FLAGS="-O3 -qMARCH=auto -qstrict -qfixed -qrealsize=8 -qnosave -qmaxmem=-1"
+ MACHINE-MARCH:ibmsp-thread:MODEL_SINGLE_FORT_FLAGS="-Q -O3 -qstrict -qMARCH=auto -qrealsize=8 -qxlf77=leadzero -qnosave -qmaxmem=-1 -qsmp=noauto"
+ MACHINE-MARCH:dec-single:MODEL_SINGLE_FORT_FLAGS="-r8 -i8 -O4 -fpe1 -fast"
+@@ -373,6 +385,7 @@
+ #
+ MODEL_MPI_FORT_FLAGS="-O2"
+ COMPILER:intel:MODEL_MPI_FORT_FLAGS="-r8 -O2 -convert big_endian -I${MPICH_DIR}/include"
++COMPILER:gfort:MODEL_MPI_FORT_FLAGS="-ffixed-form -ffixed-line-length-none -fdefault-real-8 -O2 -g -fconvert=big-endian -std=legacy -fallow-invalid-boz -I${MPICH_DIR}/include"
+ MACHINE-COMPILER:linux-pgi:MODEL_MPI_FORT_FLAGS="-r8 -O2 -Mrecursive -Mdalign -DLINUX -Mbyteswapio -Mextend -I${MPICH_DIR}/include"
+ MACHINE:tacc:MODEL_MPI_FORT_FLAGS="-r8 -O2 -Mrecursive -Mdalign -DLINUX -Mbyteswapio -I/opt/MPI/pgi/mpich-gm/1.2.5..12a/include"
+ MACHINE-MARCH:ibmsp-mpi:MODEL_MPI_FORT_FLAGS="-O3 -qMARCH=auto -qstrict -qfixed=132 -qrealsize=8 -qnosave -qmaxmem=-1"
+@@ -398,6 +411,7 @@
+ MODEL_MPI_LOAD_FLAGS=$MODEL_MPI_LOAD_FLAGS
+ MACHINE:ibmsp:MODEL_MPI_LOAD_FLAGMPI_LOAD_FLAGS="-O3 -qarch=auto -qstrict -qrealsize=8 -qnosave -qmaxmem=-1 -L/usr/local/apps/mass"
+ COMPILER:intel:MODEL_MPI_LOAD_FLAGS="-r8 -O2 -convert big_endian -L/opt/gm/lib"
++COMPILER:gfort:MODEL_MPI_LOAD_FLAGS="-ffixed-form -ffixed-line-length-none -fdefault-real-8 -O2 -g -fconvert=big-endian  -std=legacy -fallow-invalid-boz -L${MPICH_DIR}/lib"
+ MACHINE:compas:MODEL_MPI_LOAD_FLAGS="-r8 -O2 -Mrecursive -Mdalign -DLINUX -Mbyteswapio -L/opt/gm/lib"
+ MACHINE:tacc:MODEL_MPI_LOAD_FLAGS="-r8 -O2 -Mrecursive -Mdalign -DLINUX -Mbyteswapio -L/opt/gm/lib"
+ MACHINE:macpro:MODEL_MPI_LOAD_FLAGS="-O -N113 -YEXT_NAMES=LCS -YEXT_SFX=_ -lU77"
+@@ -465,6 +479,7 @@
+ MACHINE-MARCH:es-thread:W3LIB_FORT_FLAGS="-f3 -ew -Pauto"
+ MACHINE:ibmsp:W3LIB_FORT_FLAGS="-O3 -qarch=auto -qstrict -qfixed"
+ COMPILER:intel:W3LIB_FORT_FLAGS="-O2 -shared-intel -mcmodel=medium"
++COMPILER:gfort:W3LIB_FORT_FLAGS="-O2 -ffixed-form -ffixed-line-length-none -std=legacy -Wall -fallow-invalid-boz"
+ MACHINE-COMPILER-NICKNAME:linux-pgi-atlas:W3LIB_FORT_FLAGS="-Mrecursive -Mdalign -DLINUX -byteswapio -Msecond_underscore -mcmodel=medium"
+ MACHINE-COMPILER-NICKNAME:linux-pgi-compas:W3LIB_FORT_FLAGS="-Mrecursive -Mdalign -DLINUX -byteswapio -Msecond_underscore"
+ MACHINE-MARCH-COMPILER-NICKNAME:linux-single-pgi-atlas:W3LIB_FORT_FLAGS="-Mrecursive -Mdalign -DLINUX -byteswapio -mcmodel=medium"
+@@ -485,6 +500,7 @@
+ W3LIB_LOAD_FLAGS=$W3LIB_FORT_FLAGS
+ MACHINE-COMPILER:linux-pgi:W3LIB_LOAD_FLAGS="-lpgmp -lpthread -Mrecursive -Mdalign -DLINUX -byteswapio"
+ MACHINE-COMPILER:linux-intel:W3LIB_LOAD_FLAGS="-O2"
++MACHINE-COMPILER:linux-gfort:W3LIB_LOAD_FLAGS="-O2 -ffixed-form -ffixed-line-length-none -std=legacy -Wall -fallow-invalid-boz"
+ MACHINE:macpro:W3LIB_LOAD_FLAGS="-O -YEXT_NAMES=LCS -YEXT_SFX=_ -lU77"
+ MACHINE-LINUXVSN:linux-7.2:W3LIB_LOAD_FLAGS="-lpgmp -lpthread -Mrecursive -Mdalign -DLINUX -byteswapio"
+ DEBUG:yes:W3LIB_FORT_FLAGS="-g -C"
+@@ -496,6 +512,7 @@
+ MACHINE:dec:BFLIB_FORT_FLAGS="-r8 -i8 -fpe2"
+ MACHINE:ibmsp:BFLIB_FORT_FLAGS="-O3 -qarch=auto -qstrict -qfixed"
+ MACHINE-COMPILER:linux-intel:BFLIB_FORT_FLAGS=""
++MACHINE-COMPILER:linux-gfort:BFLIB_FORT_FLAGS="-O2 -ffixed-form -ffixed-line-length-none -std=legacy -Wall"
+ MACHINE:linux:BFLIB_FORT_FLAGS="-r8"
+ MACHINE:macpro|mac:BFLIB_FORT_FLAGS="-O"
+ MACHINE:origin|sgi|t3e|t90:BFLIB_FORT_FLAGS="-O2"
+@@ -507,6 +524,7 @@
+ BFLIB_LOAD_FLAGS=$BFLIB_FORT_FLAGS
+ MACHINE-COMPILER:linux-pgi:BFLIB_LOAD_FLAGS="-lpgmp -lpthread -Mrecursive -Mdalign -DLINUX -byteswapio"
+ MACHINE-COMPILER:linux-intel:BFLIB_LOAD_FLAGS=""
++MACHINE-COMPILER:linux-gfort:BFLIB_LOAD_FLAGS="-O2 -ffixed-form -ffixed-line-length-none -std=legacy -Wall"
+ MACHINE-MARCH-LINUXVSN:linux-thread-7.2:BFLIB_LOAD_FLAGS="-lpgmp -lpthread -Mrecursive -Mdalign -DLINUX -byteswapio"
+ #
+ #  31.  SCNVRT FORT and LOAD FLAGS
+@@ -539,6 +557,7 @@
+ MACHINE@NICKNAME:linux@shui:MODEL_MPI_EXTRA_LIBS='-lmpi'
+ MACHINE-COMPILER:linux-pgi:MODEL_MPI_EXTRA_LIBS="${MPICH_DIR}/lib/libmpich.a -lpthread"
+ MACHINE-COMPILER:linux-intel:MODEL_MPI_EXTRA_LIBS=
++MACHINE-COMPILER:linux-gfort:MODEL_MPI_EXTRA_LIBS=
+ MACHINE-MPIVSN:linux-openmpi:MODEL_MPI_EXTRA_LIBS="${MPICH_DIR}/lib/libmpi.so -lpthread"
+ MACHINE:nec:MODEL_MPI_EXTRA_LIBS="-lfft_64 -lblas_64"
+ MACHINE:origin:MODEL_MPI_EXTRA_LIBS='-lmpi'
